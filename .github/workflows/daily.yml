@@ -1,0 +1,50 @@
+name: 毎日の森
+
+on:
+  schedule:
+    # 日本時間の6時23分、12時23分、18時23分。朝に植えられたら、あとの2回は何もしない
+    - cron: '23 21,3,9 * * *'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: mori
+
+jobs:
+  mori:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: npm test
+      - name: 前の日の木を植える
+        if: github.event_name != 'push'
+        run: npm run update
+      - name: 変わっていたら記録する
+        if: github.event_name != 'push'
+        run: |
+          git add data images README.md
+          git diff --cached --quiet && exit 0
+          git config user.name 'kodama-yuki'
+          git config user.email '168880530+kodama-yuki@users.noreply.github.com'
+          git commit -m "$(node -p 'JSON.parse(fs.readFileSync("data/days.json")).at(-1).date') までの木を植える"
+          git push
+      - name: 公開するファイルを集める
+        run: mkdir site && cp -r index.html style.css src data site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
+        id: deploy
