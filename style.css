@@ -1,0 +1,168 @@
+:root {
+  color-scheme: light;
+  --mist: #ddd0b6;
+  --paper: #faf5e8;
+  --ink: #33241a;
+  --wood: #e3c08c;
+  --clay: #9a4524;
+  --dot: DotGothic16, monospace;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font:
+    16px/1.7 'Zen Kaku Gothic New',
+    'Hiragino Sans',
+    sans-serif;
+}
+main {
+  max-width: 1080px;
+  margin: auto;
+  padding: 24px 16px 32px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 32px;
+}
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--dot);
+  font-weight: 400;
+  line-height: 1.3;
+}
+h1 {
+  font-size: 34px;
+}
+h2 {
+  font-size: 22px;
+}
+h3 {
+  font-size: 20px;
+}
+p {
+  margin: 4px 0 0;
+}
+.phrase {
+  display: inline-block;
+}
+header {
+  grid-column: 1 / -1;
+}
+nav {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+#forest {
+  grid-column: 1;
+}
+#forest svg {
+  display: block;
+  width: 100%;
+  max-height: 74vh;
+}
+#forest g[data-date] {
+  cursor: pointer;
+}
+#forest g.selected {
+  filter: drop-shadow(1.5px 0 0 var(--clay)) drop-shadow(-1.5px 0 0 var(--clay))
+    drop-shadow(0 1.5px 0 var(--clay)) drop-shadow(0 -1.5px 0 var(--clay));
+}
+.fuda {
+  min-width: 88px;
+  min-height: 44px;
+  padding: 4px 14px 6px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--wood);
+  box-shadow:
+    inset 0 -4px 0 #c0935a,
+    inset 0 4px 0 #f0d6aa;
+  color: var(--ink);
+  font: 16px var(--dot);
+  cursor: pointer;
+}
+.fuda:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid var(--clay);
+  outline-offset: 2px;
+}
+aside {
+  grid-column: 2;
+  grid-row: 2 / 4;
+  margin-top: 28px;
+}
+#detail {
+  min-height: 220px;
+}
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 16px;
+  margin: 12px 0 0;
+}
+dd {
+  margin: 0;
+}
+.days {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.count {
+  margin-top: 32px;
+}
+ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 264px;
+  padding: 3px 0;
+}
+footer {
+  max-width: 1080px;
+  margin: auto;
+  padding: 0 16px 32px;
+  font-size: 14px;
+}
+a {
+  color: inherit;
+}
+@media (max-width: 760px) {
+  main {
+    display: block;
+    padding-top: 16px;
+  }
+  h1 {
+    font-size: 28px;
+  }
+  nav {
+    justify-content: space-between;
+    gap: 8px;
+    margin: 14px 0 4px;
+  }
+  aside {
+    margin-top: 8px;
+  }
+  #detail {
+    min-height: 0;
+  }
+}

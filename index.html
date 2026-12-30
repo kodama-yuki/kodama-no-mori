@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <title>こだまの森</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="屋久島の天気で、毎日1本ずつ木が増える森" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>こだまの森</h1>
+        <p>
+          <span class="phrase">屋久島の天気で、</span><span class="phrase">毎日1本ずつ</span
+          ><span class="phrase">木が増えます。</span>
+        </p>
+      </header>
+
+      <nav aria-label="月を選ぶ">
+        <button class="fuda" id="prev" type="button">前の月</button>
+        <h2 id="month" aria-live="polite"></h2>
+        <button class="fuda" id="next" type="button">次の月</button>
+      </nav>
+
+      <div id="forest"></div>
+
+      <aside>
+        <section id="detail" aria-live="polite">
+          <h3 id="date"></h3>
+          <p id="planted"></p>
+          <dl id="numbers"></dl>
+        </section>
+        <div class="days">
+          <button class="fuda" id="yesterday" type="button">前の日</button>
+          <button class="fuda" id="tomorrow" type="button">次の日</button>
+        </div>
+
+        <section class="count">
+          <h3>この月の天気</h3>
+          <ul id="counts"></ul>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      <a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a>（<a
+        href="https://creativecommons.org/licenses/by/4.0/"
+        >CC BY 4.0</a
+      >、値を丸めて使用） <span class="phrase">観測所の記録ではなく、</span
+      ><span class="phrase">気象モデルの値です。</span>
+    </footer>
+    <script type="module" src="src/page.js"></script>
+  </body>
+</html>
